@@ -3,8 +3,23 @@ import { Modal, Button } from "react-bootstrap";
 import Image from "next/legacy/image";
 import { FaLinkedin } from "react-icons/fa";
 
+const getStartupLogoUrl = (avatar) => {
+  if (!avatar) return "https://ik.imagekit.io/ecelliitbhu/website/default_startup.png";
+  if (typeof avatar !== "string") return avatar;
+
+  if (avatar.includes("firebasestorage.googleapis.com")) {
+    const decoded = decodeURIComponent(avatar);
+    const match = decoded.match(/\/startupDirectory\/(?:addRequests\/)?([^?]+)/);
+    if (match && match[1]) {
+      return `https://ik.imagekit.io/ecelliitbhu/startupDirectory/startupDirectory/${match[1]}`;
+    }
+  }
+  return avatar;
+};
+
 function MyVerticallyCenteredModal(props) {
   const details = props.details;
+  const avatarUrl = getStartupLogoUrl(details.avatar);
   return (
     <Modal
       {...props}
@@ -39,7 +54,7 @@ function MyVerticallyCenteredModal(props) {
             }}
           >
             <Image
-              src={details.avatar}
+              src={avatarUrl}
               alt={details.name}
               height="1000"
               width="1000"
@@ -103,13 +118,14 @@ const Startup = (props) => {
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+  const avatarUrl = getStartupLogoUrl(props.details.avatar);
 
   // console.log(props.details.avatar.data);
   return (
     <>
       <div className="startup-item" onClick={handleShow}>
         <Image
-          src={props.details.avatar}
+          src={avatarUrl}
           alt={props.details.name}
           height="1000"
           width="1000"
