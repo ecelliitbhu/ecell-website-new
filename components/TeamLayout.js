@@ -34,7 +34,7 @@ export default function TeamLayout({ teamData, showheading = true }) {
 
     const renderHeadCard = (head, index) => {
         const imageUrl =
-            head.image && head.image.startsWith("http")
+            head.image && (head.image.startsWith("http") || head.image.startsWith("/"))
                 ? head.image
                 : imageLinks.find(image => image.name === head.image)?.url || "/path/to/default/image.jpg";
         console.log("Image URL for", head.name, ":", imageUrl);
@@ -118,7 +118,7 @@ export default function TeamLayout({ teamData, showheading = true }) {
                             // // console.log(imageUrl)
                             const imageUrl =
                             //  president.image?.startsWith("http")
-                            president.image && president.image.startsWith("http")
+                            president.image && (president.image.startsWith("http") || president.image.startsWith("/"))
 
                             ? president.image
                             : imageLinks.find(image => image.name === president.image)?.url || "/path/to/default/image.jpg";

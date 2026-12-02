@@ -17,7 +17,7 @@ import { team2026 } from "@/staticdata/TeamsData/Team2026";
 import Link from 'next/link';
 import { orange } from "@mui/material/colors";
 
-const prof = "https://ik.imagekit.io/ecelliitbhu/website/rajnesh_tyagi.png?tr=w-300,h-360";
+const prof = "/team/manoj_meshram.jpg";
 
 const Team = () => {
   return (
@@ -68,9 +68,9 @@ const Team = () => {
             UNDER THE GUIDANCE OF
           </h2>
           <div className="our-team" style={{ margin: "auto" }}>
-            <Image src={prof}  width={300} height={360} className="img-responsive" alt="team member" unoptimized/>
+            <Image src={prof} width={300} height={360} className="img-responsive img-contain" alt="Dr. Manoj Kumar Meshram" unoptimized />
             <div className="team-content">
-              <h3 className="name">PROF. RAJNESH TYAGI</h3>
+              <h3 className="name">DR. MANOJ KUMAR MESHRAM</h3>
               <span className="post">PROF. INCHARGE, E-CELL</span>
             </div>
           </div>
