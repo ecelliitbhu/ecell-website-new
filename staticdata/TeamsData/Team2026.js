@@ -21,11 +21,11 @@ export const team2026 = {
 
   verticalHeads: [
     {
-      name: "AYUSH GUPTA",
-      image: "https://ik.imagekit.io/ecelliitbhu/website/ecell-team-26/ayush.jpeg",
+      name: "SIDDHESH PRASHANT KOTKAR",
+      image: "/team/siddhesh.jpg",
       position: "STARTUP ASSISTANCE PROGRAM HEAD",
-      email: "mailto:aayush.gupta1.che24@itbhu.ac.in",
-      linkedin:"https://www.linkedin.com/in/aayush007gupta/",
+      email: "mailto:ksiddhesh.prashant.cd.eee24@itbhu.ac.in",
+      linkedin: "https://www.linkedin.com/in/siddheshkotkar3424/",
     },
     {
       name: "MRIDUL PALIWAL",
