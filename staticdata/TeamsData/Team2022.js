@@ -3,7 +3,7 @@ export const team2022 = {
   session: "2022-23",
   presidents: [{
     name: "AMIT KUMAR BAHETI",
-    image: "Amit.jpg",
+    image: "https://ik.imagekit.io/ecelliitbhu/website/Team2022/Amit.jpg",
     post: "VICE PRESIDENT E-CELL",
     email: "mailto:amit.krbaheti.eee19@iitbhu.ac.in",
     linkedin: "https://www.linkedin.com/in/amitkumarbaheti/",
@@ -11,7 +11,7 @@ export const team2022 = {
   },
   {
     name: "TANAYA MUJUMDAR",
-    image: "Tanaya.jpg",
+    image: "https://ik.imagekit.io/ecelliitbhu/website/Team2022/Tanaya.jpg",
     post: "ASSOCIATE VICE PRESIDENT E-CELL",
     email: "mailto:mujumdartanaya@gmail.com",
     linkedin: "https://www.linkedin.com/in/tanaya-mujumdar-80aa17207",
@@ -19,7 +19,7 @@ export const team2022 = {
   },],
   verticalHeads: [{
     name: "TANYA GUPTA",
-    image: "Tanya.jpeg",
+    image: "https://ik.imagekit.io/ecelliitbhu/website/Team2022/Tanya.jpeg",
     position: "BRANDING HEAD",
     email: "mailto:tanya.gupta.che20@itbhu.ac.in",
     linkedin: "https://www.linkedin.com/in/tanya-gupta-215942214",
@@ -28,7 +28,7 @@ export const team2022 = {
   },
   {
     name: "PARTH GUPTA",
-    image: "Parth.jpg",
+    image: "https://ik.imagekit.io/ecelliitbhu/website/Team2022/Parth.jpg",
     position: "SAP HEAD",
     email: "mailto:parthsanjeev.gupta.che20@itbhu.ac.in",
     linkedin: "https://www.linkedin.com/in/parthgupta03/",
@@ -36,7 +36,7 @@ export const team2022 = {
   },
   {
     name: "ASHWAT KUMAR SINGH",
-    image: "Ashwat.jpg",
+    image: "https://ik.imagekit.io/ecelliitbhu/website/Team2022/Ashwat.jpg",
     position: "TECH HEAD",
     email: "mailto:ashwat.kumarsingh.met20@itbhu.ac.in",
     linkedin: "https://www.linkedin.com/in/ashwat-singh/",
@@ -44,7 +44,7 @@ export const team2022 = {
   },
   {
     name: "SHREYA JAIN",
-    image: "Shreya.jpg",
+    image: "https://ik.imagekit.io/ecelliitbhu/website/Team2022/Shreya.jpg",
     position: "EVENTS HEAD",
     email: "mailto:shreya.jain.cd.eee20@iitbhu.ac.in",
     linkedin: "https://www.linkedin.com/in/shreya-jain-/",
@@ -52,7 +52,7 @@ export const team2022 = {
   },
   {
     name: "VANSHIKA GUPTA",
-    image: "Vanshika.jpg",
+    image: "https://ik.imagekit.io/ecelliitbhu/website/Team2022/Vanshika.jpg",
     position: "STRATEGIC RELATIONS HEAD",
     email: "mailto:vanshika.gupta.met20@iitbhu.ac.in",
     linkedin: "https://www.linkedin.com/in/vanshika-gupta-299001201",
@@ -60,7 +60,7 @@ export const team2022 = {
   },
   {
     name: "DIVYANSH THAKRE",
-    image: "Divyansh.jpg",
+    image: "https://ik.imagekit.io/ecelliitbhu/website/Team2022/Divyansh.jpg",
     position: "INNOVATION & INCUBATION HEAD",
     email: "mailto:divyansh.thakre.civ20@itbhu.ac.in",
     linkedin: "https://www.linkedin.com/in/divyanshthakre/",

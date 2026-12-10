@@ -9,6 +9,22 @@ export default function TeamLayout({ teamData, showheading = true }) {
     const [imageLinks, setImageLinks] = useState([]);
     const [isLoading, setIsloading] = useState(true);
     useEffect(() => {
+        const allMembers = [
+            ...(teamData?.presidents || []),
+            ...(teamData?.verticalHeads || []),
+        ];
+        const needsFirebaseStorage = allMembers.some(
+            (member) =>
+                member.image &&
+                !member.image.startsWith("http") &&
+                !member.image.startsWith("/")
+        );
+
+        if (!needsFirebaseStorage) {
+            setIsloading(false);
+            return;
+        }
+
         const fetchImageLinks = async () => {
             const folderName = teamData.year;
             const folderRef = ref(StorageDB, folderName);
@@ -30,7 +46,7 @@ export default function TeamLayout({ teamData, showheading = true }) {
         };
 
         fetchImageLinks();
-    }, []);
+    }, [teamData]);
 
     const renderHeadCard = (head, index) => {
         const imageUrl =

@@ -17,7 +17,7 @@ import { team2026 } from "@/staticdata/TeamsData/Team2026";
 import Link from 'next/link';
 import { orange } from "@mui/material/colors";
 
-const prof = "/team/manoj_meshram.jpg";
+const prof = "https://ik.imagekit.io/ecelliitbhu/website/Team%202026/Prof.%20Manoj%20kumar%20meshram?updatedAt=1796915290867";
 
 const Team = () => {
   return (
