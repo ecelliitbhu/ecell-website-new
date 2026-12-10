@@ -22,7 +22,7 @@ export const team2026 = {
   verticalHeads: [
     {
       name: "SIDDHESH PRASHANT KOTKAR",
-      image: "/team/siddhesh.jpg",
+      image: "https://ik.imagekit.io/ecelliitbhu/website/Team%202026/siddhesh.jepg?updatedAt=1796238777454",
       position: "STARTUP ASSISTANCE PROGRAM HEAD",
       email: "mailto:ksiddhesh.prashant.cd.eee24@itbhu.ac.in",
       linkedin: "https://www.linkedin.com/in/siddheshkotkar3424/",
