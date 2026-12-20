@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Image from "next/legacy/image";
 import { GrMail } from "react-icons/gr";
 import { FaLinkedin, FaTwitter } from "react-icons/fa";
 import { listAll, getDownloadURL, ref } from "firebase/storage";
@@ -52,19 +51,26 @@ export default function TeamLayout({ teamData, showheading = true }) {
         const imageUrl =
             head.image && (head.image.startsWith("http") || head.image.startsWith("/"))
                 ? head.image
-                : imageLinks.find(image => image.name === head.image)?.url || "/path/to/default/image.jpg";
-        console.log("Image URL for", head.name, ":", imageUrl);
+                : imageLinks.find(image => image.name === head.image)?.url || null;
 
         return (
             <div className="our-team" key={index}>
-                <Image
-                    src={imageUrl}
-                    height={1600}
-                    width={1600}
-                    className="img-responsive img-contain"
-                    unoptimized
-                    alt={head.name}
-                />
+                {imageUrl ? (
+                    <img
+                        src={imageUrl}
+                        className="img-responsive img-contain"
+                        alt={head.name}
+                        onError={(e) => {
+                            e.target.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(head.name) + "&size=400&background=random";
+                        }}
+                    />
+                ) : (
+                    <img
+                        src={"https://ui-avatars.com/api/?name=" + encodeURIComponent(head.name) + "&size=400&background=random"}
+                        className="img-responsive img-contain"
+                        alt={head.name}
+                    />
+                )}
                 <div className="team-content">
                     <h3 className="name">{head.name.toUpperCase()}</h3>
                     <span className="post">{head.position}</span>
@@ -100,7 +106,6 @@ export default function TeamLayout({ teamData, showheading = true }) {
 
     return (
         isLoading ?
-
             <img
                 className="block mx-auto"
                 src="https://ik.imagekit.io/ecelliitbhu/website/loading.gif"
@@ -114,7 +119,6 @@ export default function TeamLayout({ teamData, showheading = true }) {
                     margin: "80px auto",
                 }}
             >
-
                 {showheading && (
                     <h2
                         style={{
@@ -130,27 +134,29 @@ export default function TeamLayout({ teamData, showheading = true }) {
                 <div className={"row"}>
                     <div className="team-container">
                         {teamData?.presidents.map((president, index) => {
-                            // const imageUrl = (imageLinks.find(image => image.name == president.image)) || '/path/to/default/image.png';  // Use a default image if URL is not available
-                            // // console.log(imageUrl)
                             const imageUrl =
-                            //  president.image?.startsWith("http")
-                            president.image && (president.image.startsWith("http") || president.image.startsWith("/"))
-
-                            ? president.image
-                            : imageLinks.find(image => image.name === president.image)?.url || "/path/to/default/image.jpg";
-                            console.log("Image URL for", president.name, ":", imageUrl);
-
+                                president.image && (president.image.startsWith("http") || president.image.startsWith("/"))
+                                    ? president.image
+                                    : imageLinks.find(image => image.name === president.image)?.url || null;
 
                             return (
                                 <div className="our-team" key={index}>
-                                    <Image
-                                        src={imageUrl}
-                                        height={1600}
-                                        width={1600}
-                                        className="img-responsive img-contain"
-                                        unoptimized
-                                        alt={president.name}
-                                    />
+                                    {imageUrl ? (
+                                        <img
+                                            src={imageUrl}
+                                            className="img-responsive img-contain"
+                                            alt={president.name}
+                                            onError={(e) => {
+                                                e.target.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(president.name) + "&size=400&background=random";
+                                            }}
+                                        />
+                                    ) : (
+                                        <img
+                                            src={"https://ui-avatars.com/api/?name=" + encodeURIComponent(president.name) + "&size=400&background=random"}
+                                            className="img-responsive img-contain"
+                                            alt={president.name}
+                                        />
+                                    )}
                                     <div className="team-content">
                                         <h3 className="name">{president.name}</h3>
                                         <span className="post">{president.post}</span>

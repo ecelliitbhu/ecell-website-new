@@ -3,9 +3,6 @@ import Head from "next/head";
 import Footer from "../components/Footer";
 import Nav from "../components/navbar/NavLayout";
 import Image from "next/image";
-// import prof from "../public/rajnesh_tyagi.png";
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Accordion, AccordionSummary } from "@mui/material";
 import TeamLayout from "@/components/TeamLayout";
 import { team2021 } from "@/staticdata/TeamsData/Team2021";
 import { team2022 } from "@/staticdata/TeamsData/Team2022";
@@ -13,9 +10,10 @@ import { team2023 } from "@/staticdata/TeamsData/Team2023";
 import { team2024 } from "@/staticdata/TeamsData/Team2024";
 import { team2025 } from "@/staticdata/TeamsData/Team2025";
 import { team2026 } from "@/staticdata/TeamsData/Team2026";
-
 import Link from 'next/link';
-import { orange } from "@mui/material/colors";
+import { GrMail } from "react-icons/gr";
+import { FaLinkedin } from "react-icons/fa";
+import styles from "@/styles/team2026.module.css";
 
 const prof = "https://ik.imagekit.io/ecelliitbhu/website/Team%202026/Prof.%20Manoj%20kumar%20meshram?updatedAt=1796915290867";
 
@@ -88,7 +86,55 @@ const Team = () => {
           >
             CORE TEAM MEMBERS
           </h2>
-           <TeamLayout teamData={team2026}/> 
+           {/* 2026 Team - Custom 4-column professional layout */}
+           <h2 style={{ fontSize: "1.4rem", textAlign: "center", width: "100%", fontWeight: "bold" }}>
+             TEAM OF {team2026.session}
+           </h2>
+
+           {/* Presidents row */}
+           <div className={styles.presidentsGrid}>
+             {team2026.presidents.map((p, i) => (
+               <div className={styles.card} key={i}>
+                 <img src={p.image} className={styles.cardImage} alt={p.name}
+                   onError={(e) => { e.target.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(p.name) + "&size=400&background=random"; }} />
+                 <div className={styles.cardBody}>
+                   <span className={styles.name}>{p.name}</span>
+                   <span className={styles.post}>{p.post}</span>
+                   <div className={styles.social}>
+                     <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${p.email?.replace('mailto:', '')}`} target="_blank" rel="noopener noreferrer">
+                       <GrMail className={styles.socialIcon} />
+                     </a>
+                     <a href={p.linkedin} target="_blank" rel="noopener noreferrer">
+                       <FaLinkedin className={styles.socialIcon} />
+                     </a>
+                   </div>
+                 </div>
+               </div>
+             ))}
+           </div>
+
+           {/* Vertical heads - 4 column grid */}
+           <div className={styles.teamGrid}>
+             {team2026.verticalHeads.map((h, i) => (
+               <div className={styles.card} key={i}>
+                 <img src={h.image} className={styles.cardImage} alt={h.name}
+                   style={{ objectPosition: h.cropPosition || "top center" }}
+                   onError={(e) => { e.target.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(h.name) + "&size=400&background=random"; }} />
+                 <div className={styles.cardBody}>
+                   <span className={styles.name}>{h.name}</span>
+                   <span className={styles.post}>{h.position}</span>
+                   <div className={styles.social}>
+                     <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${h.email?.replace('mailto:', '')}`} target="_blank" rel="noopener noreferrer">
+                       <GrMail className={styles.socialIcon} />
+                     </a>
+                     <a href={h.linkedin} target="_blank" rel="noopener noreferrer">
+                       <FaLinkedin className={styles.socialIcon} />
+                     </a>
+                   </div>
+                 </div>
+               </div>
+             ))}
+           </div>
           
           <div className="sm:flex justify-center">
 

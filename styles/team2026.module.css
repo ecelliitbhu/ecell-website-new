@@ -1,0 +1,86 @@
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 240px);
+  gap: 30px;
+  margin: 20px auto;
+  justify-content: center;
+  justify-items: center;
+}
+
+.card {
+  width: 240px;
+  text-align: center;
+  position: relative;
+  margin: 20px;
+}
+
+.cardImage {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.cardBody {
+  height: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 800;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.post {
+  font-size: 12px;
+  display: block;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+}
+
+.socialIcon {
+  font-size: 20px;
+  margin: 0 5px;
+  color: #333;
+}
+
+.socialIcon:hover {
+  color: #fa8231;
+}
+
+/* Presidents row */
+.presidentsGrid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin: 15px auto;
+}
+
+@media screen and (max-width: 1130px) {
+  .teamGrid {
+    grid-template-columns: repeat(2, 240px);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .teamGrid {
+    grid-template-columns: repeat(1, 240px);
+  }
+  .presidentsGrid {
+    flex-direction: column;
+    align-items: center;
+  }
+}
